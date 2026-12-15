@@ -256,6 +256,9 @@ export default function Navbar({ variant = "transparent" }: NavbarProps) {
               <SocialLinks variant={isSolid ? "header-scrolled" : "header-transparent"} />
             </div>
 
+            {/* The Delivery page puts its bag here when the guest hides the order bar (DeliveryBag.tsx) */}
+            <div id="bag-nav-slot" className="flex items-center empty:hidden" />
+
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}

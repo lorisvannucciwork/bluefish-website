@@ -46,8 +46,7 @@ body {
   height: 0;
 }
 
-/* Hide floating delivery bag elements whenever the mobile navigation menu is open */
-body[data-mobile-menu-open="true"] aside[aria-label="Restore delivery bag"],
+/* Hide the floating delivery bag button whenever the mobile navigation menu is open */
 body[data-mobile-menu-open="true"] aside[aria-label="Delivery bag preview"] {
   display: none !important;
   opacity: 0 !important;
@@ -647,5 +646,166 @@ body[data-mobile-menu-open="true"] aside[aria-label="Delivery bag preview"] {
   .menu-drop,
   .menu-flake {
     display: none;
+  }
+}
+
+/* ---------- Delivery bag: furoshiki button, order sheet, sent stamp ---------- */
+
+/* Japanese letters behind the bag button: 青魚 "blue fish" and 寿司 "sushi", navy on navy.
+   The picture itself comes from kanji.ts (KANJI_ROW). */
+.bag-kanji {
+  background-color: #0b203b;
+  background-repeat: repeat-x;
+  background-position: 10px 50%;
+  background-size: 60px 48px;
+}
+
+/* The "Hide" tab on top of the bag button, with curved feet so it grows out of the bar */
+.bag-hide-tab::before,
+.bag-hide-tab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+}
+.bag-hide-tab::before {
+  left: -12px;
+  background: radial-gradient(circle at 0 0, transparent 11.5px, #0b203b 12px);
+}
+.bag-hide-tab::after {
+  right: -12px;
+  background: radial-gradient(circle at 100% 0, transparent 11.5px, #0b203b 12px);
+}
+
+/* The bag in the top bar: its circle opens while the crane is on the way, the count pops on */
+.bag-dock-ring[data-arriving] {
+  animation: bag-dock-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s both;
+}
+@keyframes bag-dock-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.bag-dock-badge {
+  animation: bag-badge-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes bag-badge-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+body[data-mobile-menu-open="true"] #bag-nav-slot {
+  display: none !important;
+}
+
+/* Phone: the bag opens as a tall sheet, a strip of the page stays visible above it */
+@media (width < 48rem) {
+  .bag-sheet {
+    height: 94vh;
+    height: 94dvh;
+  }
+}
+
+/* Short screens (a phone held sideways): smaller header, and the sheet uses the full height */
+@media (max-height: 35rem) {
+  .bag-head {
+    height: 84px;
+  }
+  .bag-head-row {
+    padding-top: 0.75rem;
+  }
+  .bag-head-title {
+    margin-top: 0.25rem;
+    font-size: 26px;
+  }
+  .bag-head-extra,
+  .bag-short-hide {
+    display: none;
+  }
+}
+@media (width < 48rem) and (max-height: 35rem) {
+  .bag-sheet {
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+/* Scalloped bottom edge of the bill, like a torn-off ticket */
+.bag-scallop {
+  background-image: radial-gradient(circle at 50% 0, #fff 7px, transparent 7.5px);
+  background-size: 16px 12px;
+  background-repeat: repeat-x;
+}
+
+/* Header picture comes to life once each time the bag opens (no loops) */
+.bag-layer[data-open] .bag-sun {
+  animation: bag-sun-rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.bag-layer[data-open] .bag-boat {
+  animation: bag-boat-in 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+.bag-layer[data-open] .bag-wave-back {
+  animation: bag-wave-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.bag-layer[data-open] .bag-wave-mid {
+  animation: bag-wave-in-right 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both;
+}
+@keyframes bag-sun-rise {
+  from { transform: translateY(26px); }
+  to { transform: none; }
+}
+@keyframes bag-boat-in {
+  from { transform: translateX(-56px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes bag-wave-in {
+  from { transform: translateX(-30px); }
+  to { transform: none; }
+}
+@keyframes bag-wave-in-right {
+  from { transform: translateX(30px); }
+  to { transform: none; }
+}
+
+/* "Sent": the stamp lands on the order slip, the paper crane flies off with it */
+.bag-stamp {
+  transform: rotate(-12deg);
+  animation: bag-stamp 0.55s cubic-bezier(0.3, 1.5, 0.55, 1) 0.45s both;
+}
+.bag-crane {
+  animation: bag-crane 2.2s cubic-bezier(0.5, 0, 0.4, 1) 1.15s both;
+}
+@keyframes bag-stamp {
+  from { opacity: 0; transform: scale(2.1) rotate(-24deg); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: rotate(-12deg); }
+}
+@keyframes bag-crane {
+  0% { transform: none; opacity: 1; }
+  25% { transform: translate(16px, -8px) rotate(-5deg); opacity: 1; }
+  100% { transform: translate(250px, -150px) rotate(-16deg) scale(0.7); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bag-layer *,
+  .bag-layer[data-open] *,
+  .bag-dock-ring,
+  .bag-dock-badge {
+    animation: none !important;
+  }
+  .bag-layer,
+  .bag-layer *,
+  aside[aria-label="Delivery bag preview"] {
+    transition-duration: 1ms !important;
   }
 }
