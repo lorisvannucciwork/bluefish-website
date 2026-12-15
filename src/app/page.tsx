@@ -1,5 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import HeroSection from "@/components/home/HeroSection";
+import FilmSection from "@/components/home/FilmSection";
 import AboutSection from "@/components/home/AboutSection";
 import AtmosphereGallery from "@/components/home/AtmosphereGallery";
 import Footer from "@/components/layout/Footer";
@@ -10,6 +11,7 @@ export default function HomePage() {
       <Navbar variant="transparent" />
       <main>
         <HeroSection />
+        <FilmSection />
         <AboutSection />
         <AtmosphereGallery />
       </main>

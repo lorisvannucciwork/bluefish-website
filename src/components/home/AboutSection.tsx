@@ -1,15 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { SkeletonOverlay, useImageLoaded } from "@/components/ui/ImageSkeleton";
+import { useEffect, useRef } from "react";
 
 export default function AboutSection() {
-  const {
-    loaded: logoLoaded,
-    onLoad: onLogoLoad,
-    onError: onLogoError,
-    setNode: setLogoNode,
-  } = useImageLoaded();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Play the chef video only while it is on screen (it downloads only then too).
+  // Visitors who ask for less motion see the still cover instead.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!reduceMotion.matches) video.play().catch(() => {});
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="about"
@@ -28,10 +45,11 @@ export default function AboutSection() {
             <div>
               <h2
                 id="section-heading-about"
-                className="font-heading text-3xl sm:text-5xl text-[#0B203B] leading-[1.15] font-normal"
+                className="font-heading whitespace-nowrap text-[clamp(1.375rem,8.6vw,1.875rem)] sm:text-5xl lg:text-[clamp(2.25rem,4vw,3rem)] text-[#0B203B] leading-[1.15] font-normal"
               >
-                Sushi, <br />
-                <span className="italic font-serif text-[#C68B59]">Seafood</span> &amp; Seaview
+                {/* Always one line: the size shrinks a little where the column is narrow
+                    (the line is about 9.2x its font size wide) */}
+                Sushi, <span className="italic font-serif text-[#C68B59]">Seafood</span> &amp; Seaview
               </h2>
             </div>
 
@@ -64,21 +82,26 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Right Arched Boho Photo Showcase */}
+          {/* Right Arched Showcase: our chef rolling sushi */}
           <div className="lg:col-span-6 relative flex flex-col items-center justify-center mt-8 lg:mt-0">
-            {/* Main Arched Photo Showcase */}
-            <div className="relative w-full max-w-md aspect-[3/4] rounded-t-full rounded-b-3xl overflow-hidden border-4 border-white shadow-2xl bg-[#E5E7EB] flex items-center justify-center">
-              <SkeletonOverlay loaded={logoLoaded} className="rounded-t-full rounded-b-3xl" />
-              <img
-                ref={setLogoNode}
-                src="/images/gallery/gallery-8.JPEG"
-                alt="Blue Fish Port Ghalib"
-                className={`w-full h-full object-cover transition-all duration-700 hover:scale-105 ${
-                  logoLoaded ? "opacity-100" : "opacity-0"
-                }`}
-                onLoad={onLogoLoad}
-                onError={onLogoError}
-              />
+            {/* Arched frame; the video is cropped to this 3:4 shape. The top radius is a
+                true half circle (50% of the width = 37.5% of the 3:4 height), which keeps
+                the rounded bottom corners (rounded-t-full would flatten them). */}
+            <div className="relative w-full max-w-md aspect-[3/4] rounded-tl-[50%_37.5%] rounded-tr-[50%_37.5%] rounded-b-3xl overflow-hidden border-4 border-white shadow-2xl bg-[#0B203B]">
+              <video
+                ref={videoRef}
+                className="absolute -inset-px w-[calc(100%+2px)] h-[calc(100%+2px)] max-w-none object-cover transition-transform duration-700 hover:scale-105"
+                poster="/videos/sushi-craft-poster.webp"
+                muted
+                loop
+                playsInline
+                preload="none"
+                disablePictureInPicture
+                aria-label="Our sushi chef hand-rolling a salmon and avocado roll at Blue Fish"
+              >
+                <source src="/videos/sushi-craft.webm" type='video/webm; codecs="av01.0.05M.08"' />
+                <source src="/videos/sushi-craft.mp4" type="video/mp4" />
+              </video>
             </div>
 
             {/* Mobile CTA (Displayed under the image on mobile view) */}
