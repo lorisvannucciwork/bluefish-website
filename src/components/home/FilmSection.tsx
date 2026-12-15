@@ -65,7 +65,7 @@ export default function FilmSection() {
       id="film"
       aria-label="Blue Fish film"
       data-layout="film"
-      className="film-section relative z-0 -mt-20 w-full overflow-hidden bg-[#0B203B]"
+      className="film-section relative z-0 w-full overflow-hidden bg-[#0B203B]"
     >
       {/* Still frame (first frame of the film) until the video starts */}
       <picture>

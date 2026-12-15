@@ -134,7 +134,7 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-labelledby="section-heading-hero"
-      className="hero-wave-edge group/block relative z-10 w-full h-svh min-h-[640px] overflow-hidden flex flex-col bg-[#0B203B]"
+      className="group/block relative z-10 w-full h-svh min-h-[640px] overflow-hidden flex flex-col bg-[#0B203B]"
       data-layout="hero"
       data-next-layout="textmedia"
       data-position="1"
@@ -264,11 +264,6 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-
-      {/* === WAVE BOTTOM EDGE ===
-          The hero is cut in the same wave shape (.hero-wave-edge mask in globals.css),
-          so the film section underneath shows through it. This keeps the wave's space. */}
-      <div aria-hidden="true" className="relative h-20 shrink-0" style={{ marginTop: "-2px" }} />
     </section>
   );
 }

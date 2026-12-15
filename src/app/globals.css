@@ -210,20 +210,10 @@ body[data-mobile-menu-open="true"] aside[aria-label="Delivery bag preview"] {
    Home: the hero ends in a wave cut that opens onto the film below.
    Same curve as the old cream wave; above the curve stays visible.
 ------------------------------------------------------------------- */
-.hero-wave-edge {
-  --hero-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H1440 V40 C1200,0 960,80 720,40 C480,0 240,80 0,40 Z'/%3E%3C/svg%3E");
-  -webkit-mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - 79px) no-repeat,
-    var(--hero-wave) bottom / 100% 80px no-repeat;
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - 79px) no-repeat,
-    var(--hero-wave) bottom / 100% 80px no-repeat;
-}
-
-/* Full-screen film: tucks 80px up under the hero's wave, then fills the
+/* Full-screen film: starts right under the hero (straight edge), fills the
    screen below the fixed navbar (about 4rem) down to its own cream wave. */
 .film-section {
-  height: max(calc(100svh - 4rem + 80px), 500px);
+  height: max(calc(100svh - 4rem), 500px);
 }
 
 /* ------------------------------------------------------------------
